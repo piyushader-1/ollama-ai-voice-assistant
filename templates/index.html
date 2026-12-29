@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ollama AI Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+
+<body>
+    <div class="app-shell">
+        <!-- LEFT SIDEBAR -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-logo">
+                    <span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <div>
+                    <h1>Ollama AI</h1>
+                    <p>Voice Assistant</p>
+                </div>
+            </div>
+
+            <nav class="nav-menu">
+                <button class="nav-item active" type="button">
+                    <span class="icon">◉</span> Overview
+                </button>
+                <button class="nav-item" type="button" id="focusHistoryBtn">
+                    <span class="icon">◷</span> Conversations
+                </button>
+                <button class="nav-item" type="button" id="toggleVoiceBtn">
+                    <span class="icon">🔊</span> <span id="voiceNavLabel">Voice: ON</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="model-card">
+                    <div class="status-dot" id="ollamaStatusDot"></div>
+                    <div class="model-info">
+                        <strong>Qwen 2.5 1.5B</strong>
+                        <span id="ollamaStatusText">Checking Ollama...</span>
+                    </div>
+                </div>
+                <div class="local-badge">100% Local & Offline Ready</div>
+            </div>
+        </aside>
+
+        <!-- MAIN CENTER STAGE -->
+        <main class="main-stage">
+            <header class="top-bar">
+                <div class="greeting">
+                    <h2>Hello, ready to assist.</h2>
+                    <p id="assistantStateText">Click the microphone or press Spacebar to speak</p>
+                </div>
+                <div class="status-pills">
+                    <div class="pill" id="micStatusPill">
+                        <span class="dot"></span> Mic Ready
+                    </div>
+                    <div class="pill" id="voiceStatusPill">
+                        <span class="dot"></span> Speaker Ready
+                    </div>
+                </div>
+            </header>
+
+            <!-- VOICE CORE -->
+            <section class="voice-stage">
+                <div class="waveform" id="waveform">
+                    <span></span><span></span><span></span><span></span><span></span>
+                    <span></span><span></span><span></span><span></span><span></span>
+                    <span></span><span></span><span></span><span></span><span></span>
+                    <span></span><span></span><span></span><span></span><span></span>
+                </div>
+
+                <button class="mic-button" id="micBtn" title="Click to Speak (or press Space)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                        <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                        <line x1="12" y1="19" x2="12" y2="23"></line>
+                        <line x1="8" y1="23" x2="16" y2="23"></line>
+                    </svg>
+                </button>
+
+                <div class="voice-controls">
+                    <button class="ctrl-btn" id="replayBtn" disabled title="Replay Last AI Response">
+                        ↻ Replay Voice
+                    </button>
+                    <button class="ctrl-btn" id="muteBtn" title="Mute / Unmute Female Voice">
+                        🔊 Voice On
+                    </button>
+                    <button class="ctrl-btn" id="stopSpeakBtn" disabled title="Stop Speaking">
+                        ■ Stop
+                    </button>
+                </div>
+            </section>
+
+            <!-- ACTIVE CONVERSATION CARD -->
+            <section class="chat-display" id="chatDisplay">
+                <div class="bubble user-bubble hidden" id="liveUserBubble">
+                    <span class="bubble-label">You</span>
+                    <p id="liveUserText"></p>
+                </div>
+                <div class="bubble ai-bubble" id="liveAiBubble">
+                    <span class="bubble-label">Ollama AI (Qwen 2.5 1.5B)</span>
+                    <p id="liveAiText">Ask me anything by voice or type your message below. I will answer and speak back
+                        to you automatically.</p>
+                </div>
+            </section>
+
+            <!-- QUICK SUGGESTIONS -->
+            <section class="suggestions">
+                <button class="suggestion-card" data-prompt="Explain artificial intelligence in two simple sentences.">
+                    <strong>Explain AI</strong>
+                    <span>Two simple sentences</span>
+                </button>
+                <button class="suggestion-card" data-prompt="Give me three productivity tips for developers.">
+                    <strong>Productivity Tips</strong>
+                    <span>For daily coding focus</span>
+                </button>
+                <button class="suggestion-card" data-prompt="Write a short professional follow-up email.">
+                    <strong>Draft Email</strong>
+                    <span>Quick follow-up template</span>
+                </button>
+                <button class="suggestion-card" data-prompt="Tell me a short fun fact about space.">
+                    <strong>Space Fact</strong>
+                    <span>Quick interesting trivia</span>
+                </button>
+            </section>
+
+            <!-- TEXT INPUT FALLBACK -->
+            <form class="input-bar" id="chatForm">
+                <input type="text" id="textInput" placeholder="Or type your question here..." autocomplete="off" />
+                <button type="submit" id="sendBtn">Send</button>
+            </form>
+        </main>
+
+        <!-- RIGHT HISTORY PANEL -->
+        <aside class="history-panel" id="historyPanel">
+            <div class="history-header">
+                <h3>Recent Conversations</h3>
+                <button class="clear-btn" id="clearHistoryBtn" title="Clear All History">
+                    Clear All
+                </button>
+            </div>
+            <div class="history-list" id="historyList">
+                <p class="empty-history">No conversations yet.</p>
+            </div>
+        </aside>
+    </div>
+
+    <!-- ERROR TOAST -->
+    <div class="toast hidden" id="toast"></div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+
+</html>
